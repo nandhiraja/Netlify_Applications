@@ -11,7 +11,7 @@ import { orderTypeLabel, orderTypePrintLabel } from '../lib/orderType';
 import { saveCompletedOrder } from '../lib/orderHistory';
 import { printBillOnly, storePrintInfo } from './utils/printOrder';
 
-const DONE_HOLD_S = 20;
+const DONE_HOLD_S = 3;
 
 const TokenSuccess = ({
   token,
@@ -50,7 +50,7 @@ const TokenSuccess = ({
     });
   }, [orderId]);
 
-  // Once everything is done the token stays up for 20 s, then the welcome screen returns.
+  // Once printing is done the token stays up for 3 s, then the welcome screen returns.
   // Not while a print error is showing: staff close that themselves.
   const counting = !printError && isPrintSuccess;
   useEffect(() => {
